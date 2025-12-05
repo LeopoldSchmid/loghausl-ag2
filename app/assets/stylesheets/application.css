@@ -1,0 +1,14 @@
+/*
+ * loghausl Design System
+ * Mobile-First, Dark Mode Default
+ * Inspired by vanilla Rails approach (no Tailwind)
+ */
+
+/* CSS Layers for organization */
+@layer reset, base, tokens, components, utilities;
+
+@import "./layers/reset.css" layer(reset);
+@import "./layers/base.css" layer(base);
+@import "./layers/tokens.css" layer(tokens);
+@import "./layers/components.css" layer(components);
+@import "./layers/utilities.css" layer(utilities);

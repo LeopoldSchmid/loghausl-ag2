@@ -1,0 +1,160 @@
+<% content_for :title, "Design System - loghausl" %>
+
+<div class="container" style="padding-bottom: var(--space-2xl);">
+  <h1>loghausl Design System</h1>
+  <p class="text-secondary">Mobile-First • Dark Mode Default • Vanilla CSS</p>
+
+  <!-- Theme Toggle -->
+  <div style="margin-top: var(--space-lg);">
+    <button class="btn btn-secondary" onclick="toggleTheme()">
+      Toggle Light/Dark Mode
+    </button>
+  </div>
+
+  <!-- Colors Section -->
+  <section style="margin-top: var(--space-2xl);">
+    <h2>Colors</h2>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: var(--space-md); margin-top: var(--space-lg);">
+      <div class="card" style="background: var(--color-accent); border: none;">
+        <p style="color: white; font-weight: 600;">Accent</p>
+        <p class="text-xs" style="color: rgba(255,255,255,0.8);">Primary actions</p>
+      </div>
+      <div class="card" style="background: var(--color-success); border: none;">
+        <p style="color: white; font-weight: 600;">Success</p>
+        <p class="text-xs" style="color: rgba(255,255,255,0.8);">Completed sets</p>
+      </div>
+      <div class="card" style="background: var(--color-warning); border: none;">
+        <p style="color: white; font-weight: 600;">Warning</p>
+        <p class="text-xs" style="color: rgba(255,255,255,0.8);">Modified from plan</p>
+      </div>
+      <div class="card" style="background: var(--color-danger); border: none;">
+        <p style="color: white; font-weight: 600;">Danger</p>
+        <p class="text-xs" style="color: rgba(255,255,255,0.8);">Delete actions</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Typography Section -->
+  <section style="margin-top: var(--space-2xl);">
+    <h2>Typography</h2>
+    <div style="margin-top: var(--space-lg);">
+      <h1>Headline 1 - Mobile First Strength Training</h1>
+      <h2 style="margin-top: var(--space-md);">Headline 2 - Track Your Progress</h2>
+      <h3 style="margin-top: var(--space-md);">Headline 3 - Workout Details</h3>
+      <h4 style="margin-top: var(--space-md);">Headline 4 - Exercise Name</h4>
+      <p style="margin-top: var(--space-md);">Body text with standard line height and spacing. This is the default text style used throughout the app.</p>
+      <p class="tabular" style="margin-top: var(--space-md); font-size: var(--text-lg); font-weight: 600;">Tabular Numbers: 100.0 kg × 5 reps = 500.0</p>
+      <p class="text-secondary" style="margin-top: var(--space-sm);">Secondary text for less important information</p>
+    </div>
+  </section>
+
+  <!-- Buttons Section -->
+  <section style="margin-top: var(--space-2xl);">
+    <h2>Buttons</h2>
+    <div style="display: flex; gap: var(--space-md); flex-wrap: wrap; margin-top: var(--space-lg);">
+      <button class="btn btn-primary">Primary Button</button>
+      <button class="btn btn-secondary">Secondary Button</button>
+      <button class="btn btn-danger">Danger Button</button>
+      <button class="btn btn-primary btn-sm">Small Button</button>
+      <button class="btn-icon">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="1"/><circle cx="12" cy="5" r="1"/><circle cx="12" cy="19" r="1"/>
+        </svg>
+      </button>
+    </div>
+    <p class="text-secondary text-sm" style="margin-top: var(--space-md);">
+      Min touch target: 48px × 48px (WCAG AAA)
+    </p>
+  </section>
+
+  <!-- Cards Section -->
+  <section style="margin-top: var(--space-2xl);">
+    <h2>Cards</h2>
+    <div style="margin-top: var(--space-lg);">
+      <div class="card">
+        <h3>Standard Card</h3>
+        <p class="text-secondary">Card content with standard background and border.</p>
+      </div>
+      <div class="card card-elevated" style="margin-top: var(--space-md);">
+        <h3>Elevated Card</h3>
+        <p class="text-secondary">Card with shadow for emphasis and hierarchy.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Forms Section -->
+  <section style="margin-top: var(--space-2xl);">
+    <h2>Form Elements</h2>
+    <div style="margin-top: var(--space-lg); max-width: 400px;">
+      <label class="label">Label Text</label>
+      <input type="text" class="input" placeholder="Enter your training max...">
+
+      <label class="label" style="margin-top: var(--space-lg);">With Value</label>
+      <input type="text" class="input" value="140 kg">
+    </div>
+  </section>
+
+  <!-- Spacing Section -->
+  <section style="margin-top: var(--space-2xl);">
+    <h2>Spacing Scale</h2>
+    <div style="margin-top: var(--space-lg);">
+      <div style="display: flex; align-items: flex-end; gap: var(--space-md);">
+        <div style="background: var(--color-accent); width: 50px; height: var(--space-xs);">
+          <span style="font-size: 10px; color: white;">xs</span>
+        </div>
+        <div style="background: var(--color-accent); width: 50px; height: var(--space-sm);">
+          <span style="font-size: 10px; color: white;">sm</span>
+        </div>
+        <div style="background: var(--color-accent); width: 50px; height: var(--space-md);">
+          <span style="font-size: 10px; color: white;">md</span>
+        </div>
+        <div style="background: var(--color-accent); width: 50px; height: var(--space-lg);">
+          <span style="font-size: 10px; color: white;">lg</span>
+        </div>
+        <div style="background: var(--color-accent); width: 50px; height: var(--space-xl);">
+          <span style="font-size: 10px; color: white;">xl</span>
+        </div>
+        <div style="background: var(--color-accent); width: 50px; height: var(--space-2xl);">
+          <span style="font-size: 10px; color: white;">2xl</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Device Info -->
+  <section style="margin-top: var(--space-2xl); padding: var(--space-lg); background: var(--color-surface-elevated); border-radius: var(--radius-md);">
+    <h3>Device Info</h3>
+    <p class="text-secondary text-sm" style="margin-top: var(--space-sm);">
+      <strong>Viewport:</strong> <span id="viewport-width"></span>px × <span id="viewport-height"></span>px
+    </p>
+    <p class="text-secondary text-sm" style="margin-top: var(--space-xs);">
+      <strong>Theme:</strong> <span id="current-theme"></span>
+    </p>
+    <p class="text-secondary text-sm" style="margin-top: var(--space-xs);">
+      <strong>User Agent:</strong> <span id="user-agent" style="word-break: break-all;"></span>
+    </p>
+  </section>
+</div>
+
+<script>
+  // Theme toggle
+  function toggleTheme() {
+    const html = document.documentElement;
+    const currentTheme = html.getAttribute('data-theme');
+    const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+    html.setAttribute('data-theme', newTheme);
+    updateDeviceInfo();
+  }
+
+  // Update device info
+  function updateDeviceInfo() {
+    document.getElementById('viewport-width').textContent = window.innerWidth;
+    document.getElementById('viewport-height').textContent = window.innerHeight;
+    document.getElementById('current-theme').textContent = document.documentElement.getAttribute('data-theme');
+    document.getElementById('user-agent').textContent = navigator.userAgent;
+  }
+
+  // Update on load and resize
+  updateDeviceInfo();
+  window.addEventListener('resize', updateDeviceInfo);
+</script>
