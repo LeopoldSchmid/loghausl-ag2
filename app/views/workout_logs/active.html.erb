@@ -13,7 +13,10 @@
       </button>
     <% } %>
 
-<div class="workout-logging" data-controller="workout plate-selector">
+<div class="workout-logging" 
+     data-controller="workout plate-selector" 
+     data-plate-selector-weight-value="119" 
+     data-plate-selector-reps-value="5">
   <%# ========================================
       TOP SECTION - Current Lift Card (Swipeable)
       ======================================== %>
@@ -35,10 +38,10 @@
     <div class="phase-container" data-workout-target="phaseContainer">
       <%# PHASE 1: Main Lift %>
       <div class="phase-card active" data-phase-index="0">
-        <div class="exercise-header">
+        <div class="exercise-header-compact">
           <span class="exercise-type-badge">Main</span>
           <h2 class="exercise-name">🏋️ Kniebeugen</h2>
-          <p class="exercise-tm text-secondary">Training Max: 140 kg</p>
+          <span class="exercise-tm text-secondary">TM: 140 kg</span>
         </div>
 
         <div class="set-cards" data-workout-target="setCards">
@@ -74,26 +77,26 @@
                data-amrap="true"
                data-action="click->workout#selectSet dblclick->workout#quickComplete">
             <span class="set-percentage">85%</span>
-            <span class="set-weight">119 kg</span>
-            <span class="set-reps">5+</span>
+            <span class="set-weight" data-plate-selector-target="weightDisplay">119 kg</span>
+            <span class="set-reps" data-plate-selector-target="repsDisplay">5+</span>
             <span class="set-status">●</span>
           </div>
         </div>
 
         <p class="phase-hint text-secondary text-sm">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <polyline points="9 18 15 12 9 6"/>
           </svg>
-          Swipe für BBB Phase
+          Swipe → BBB
         </p>
       </div>
 
       <%# PHASE 2: Supplemental (BBB) %>
       <div class="phase-card" data-phase-index="1">
-        <div class="exercise-header">
-          <span class="exercise-type-badge supplemental">Supplemental</span>
-          <h2 class="exercise-name">💪 Kniebeugen BBB</h2>
-          <p class="exercise-tm text-secondary">5×10 @ 50% TM</p>
+        <div class="exercise-header-compact">
+          <span class="exercise-type-badge supplemental">BBB</span>
+          <h2 class="exercise-name">💪 Kniebeugen</h2>
+          <span class="exercise-tm text-secondary">5×10 @ 50%</span>
         </div>
 
         <div class="set-cards bbb-sets" data-workout-target="setCards">
@@ -112,24 +115,24 @@
         </div>
 
         <p class="phase-hint text-secondary text-sm">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <polyline points="9 18 15 12 9 6"/>
           </svg>
-          Swipe für Accessories
+          Swipe → Accessories
         </p>
       </div>
 
       <%# PHASE 3: Accessories %>
       <div class="phase-card" data-phase-index="2">
-        <div class="exercise-header">
+        <div class="exercise-header-compact">
           <span class="exercise-type-badge accessory">Accessory</span>
           <h2 class="exercise-name">🎯 Pull</h2>
-          <p class="exercise-tm text-secondary">3-4 Sets</p>
+          <span class="exercise-tm text-secondary">3-4 Sets</span>
         </div>
 
         <div class="accessory-picker">
-          <button class="btn btn-secondary w-full" data-action="click->workout#pickExercise">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <button class="btn btn-secondary btn-sm w-full" data-action="click->workout#pickExercise">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <circle cx="11" cy="11" r="8"/>
               <line x1="21" y1="21" x2="16.65" y2="16.65"/>
             </svg>
@@ -137,13 +140,11 @@
           </button>
         </div>
 
-        <div class="accessory-suggestions mt-lg">
-          <p class="text-secondary text-sm mb-sm">Vorschläge:</p>
+        <div class="accessory-suggestions mt-md">
           <div class="suggestion-chips">
             <button class="chip" data-action="click->workout#selectAccessory">Klimmzüge</button>
             <button class="chip" data-action="click->workout#selectAccessory">Rudern</button>
             <button class="chip" data-action="click->workout#selectAccessory">Face Pulls</button>
-            <button class="chip" data-action="click->workout#selectAccessory">Lat Pulldown</button>
           </div>
         </div>
       </div>
@@ -151,119 +152,89 @@
   </div>
 
   <%# ========================================
-      BOTTOM SECTION - Plate Selector
+      BOTTOM SECTION - Compact Plate Selector
       ======================================== %>
-  <div class="plate-selector" 
-       data-controller="plate-selector" 
-       data-plate-selector-weight-value="119" 
-       data-plate-selector-reps-value="5">
-    <%# Mode Toggle Bar %>
-    <div class="mode-toggle">
-      <button class="mode-btn active" data-mode="weight" data-action="click->plate-selector#setMode">
-        kg
-      </button>
-      <button class="mode-btn operation subtract" data-operation="subtract" data-action="click->plate-selector#setOperation">
-        −
-      </button>
-      <button class="mode-btn operation add active" data-operation="add" data-action="click->plate-selector#setOperation">
-        +
-      </button>
-      <button class="mode-btn" data-mode="reps" data-action="click->plate-selector#setMode">
-        reps
-      </button>
-    </div>
+  <div class="plate-selector-compact">
+    <%# Combined Mode & Equipment Toggle Row %>
+    <div class="selector-controls">
+      <div class="equipment-toggle-compact">
+        <button class="equip-btn active" data-equipment="barbell" data-action="click->plate-selector#setEquipment" title="Barbell (2×)">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="2" y="10" width="4" height="4"/>
+            <rect x="18" y="10" width="4" height="4"/>
+            <line x1="6" y1="12" x2="18" y2="12"/>
+          </svg>
+        </button>
+        <button class="equip-btn" data-equipment="dumbbell" data-action="click->plate-selector#setEquipment" title="Dumbbell (1×)">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="4" y="9" width="3" height="6" rx="1"/>
+            <rect x="17" y="9" width="3" height="6" rx="1"/>
+            <line x1="7" y1="12" x2="17" y2="12"/>
+          </svg>
+        </button>
+        <button class="equip-btn equip-options" data-action="click->plate-selector#showBarOptions" title="Bar Options">
+          <span>⋯</span>
+        </button>
+      </div>
 
-    <%# Weight Input - Plate Buttons %>
-    <div class="input-section weight-input" data-plate-selector-target="weightInput">
-      <div class="plate-grid">
-        <%# Large plates (Olympic colors) %>
-        <button class="plate-btn plate-25" data-weight="25" data-action="click->plate-selector#addPlate">
-          <span class="plate-value">25</span>
-        </button>
-        <button class="plate-btn plate-20" data-weight="20" data-action="click->plate-selector#addPlate">
-          <span class="plate-value">20</span>
-        </button>
-        <button class="plate-btn plate-15" data-weight="15" data-action="click->plate-selector#addPlate">
-          <span class="plate-value">15</span>
-        </button>
-        <button class="plate-btn plate-10" data-weight="10" data-action="click->plate-selector#addPlate">
-          <span class="plate-value">10</span>
-        </button>
+      <%# Bar weight indicator %>
+      <div class="bar-weight-display" data-plate-selector-target="barWeightDisplay">
+        <span class="bar-label">Bar:</span>
+        <span class="bar-value" data-plate-selector-target="barWeightValue">20</span>
+        <span class="bar-unit">kg</span>
+      </div>
 
-        <%# Small plates %>
-        <button class="plate-btn plate-5" data-weight="5" data-action="click->plate-selector#addPlate">
-          <span class="plate-value">5</span>
-        </button>
-        <button class="plate-btn plate-2-5" data-weight="2.5" data-action="click->plate-selector#addPlate">
-          <span class="plate-value">2.5</span>
-        </button>
-        <button class="plate-btn plate-1-25" data-weight="1.25" data-action="click->plate-selector#addPlate">
-          <span class="plate-value">1.25</span>
-        </button>
-        <button class="plate-btn plate-0-5" data-weight="0.5" data-action="click->plate-selector#addPlate">
-          <span class="plate-value">0.5</span>
-        </button>
+
+      <div class="mode-toggle-compact">
+        <button class="mode-btn-sm active" data-mode="weight" data-action="click->plate-selector#setMode">kg</button>
+        <button class="mode-btn-sm operation" data-operation="subtract" data-action="click->plate-selector#setOperation">−</button>
+        <button class="mode-btn-sm operation active" data-operation="add" data-action="click->plate-selector#setOperation">+</button>
+        <button class="mode-btn-sm" data-mode="reps" data-action="click->plate-selector#setMode">reps</button>
       </div>
     </div>
 
-    <%# Reps Input - Number Buttons %>
+    <%# Weight Input - Compact Plate Buttons %>
+    <div class="input-section weight-input" data-plate-selector-target="weightInput">
+      <div class="plate-grid-compact">
+        <button class="plate-btn-sm plate-25" data-weight="25" data-action="click->plate-selector#addPlate">25</button>
+        <button class="plate-btn-sm plate-20" data-weight="20" data-action="click->plate-selector#addPlate">20</button>
+        <button class="plate-btn-sm plate-15" data-weight="15" data-action="click->plate-selector#addPlate">15</button>
+        <button class="plate-btn-sm plate-10" data-weight="10" data-action="click->plate-selector#addPlate">10</button>
+        <button class="plate-btn-sm plate-5" data-weight="5" data-action="click->plate-selector#addPlate">5</button>
+        <button class="plate-btn-sm plate-2-5" data-weight="2.5" data-action="click->plate-selector#addPlate">2.5</button>
+        <button class="plate-btn-sm plate-1-25" data-weight="1.25" data-action="click->plate-selector#addPlate">1.25</button>
+        <button class="plate-btn-sm plate-0-5" data-weight="0.5" data-action="click->plate-selector#addPlate">0.5</button>
+      </div>
+    </div>
+
+    <%# Reps Input - Compact Number Buttons %>
     <div class="input-section reps-input hidden" data-plate-selector-target="repsInput">
-      <div class="reps-grid">
-        <% [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].each do |rep| %>
-          <button class="rep-btn" data-reps="<%= rep %>" data-action="click->plate-selector#setReps">
+      <div class="reps-grid-compact">
+        <% [1, 2, 3, 5, 6, 8, 10, 12].each do |rep| %>
+          <button class="rep-btn-sm<%= rep == 5 ? ' active' : '' %>" data-reps="<%= rep %>" data-action="click->plate-selector#setReps">
             <%= rep %><%= rep == 12 ? '+' : '' %>
           </button>
         <% end %>
       </div>
     </div>
 
-    <%# Current Value Display %>
-    <div class="current-value" data-plate-selector-target="display">
-      <span class="current-weight" data-plate-selector-target="weightDisplay">119 kg</span>
-      <span class="current-separator">×</span>
-      <span class="current-reps" data-plate-selector-target="repsDisplay">5 reps</span>
-    </div>
-
-    <%# Equipment Toggle %>
-    <div class="equipment-toggle">
-      <button class="equipment-btn active" data-equipment="barbell" data-action="click->plate-selector#setEquipment">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <rect x="2" y="10" width="4" height="4"/>
-          <rect x="18" y="10" width="4" height="4"/>
-          <line x1="6" y1="12" x2="18" y2="12"/>
-        </svg>
-        Barbell
-      </button>
-      <button class="equipment-btn" data-equipment="dumbbell" data-action="click->plate-selector#setEquipment">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <rect x="4" y="9" width="3" height="6" rx="1"/>
-          <rect x="17" y="9" width="3" height="6" rx="1"/>
-          <line x1="7" y1="12" x2="17" y2="12"/>
-        </svg>
-        Dumbbell
-      </button>
-    </div>
-
-    <%# Action Buttons %>
-    <div class="action-buttons">
-      <button class="btn btn-secondary" data-action="click->workout#addSet">
-        + Set
-      </button>
-      <button class="btn btn-primary btn-complete" data-action="click->workout#completeSet">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
-          <polyline points="20 6 9 17 4 12"/>
-        </svg>
-        Set speichern
-      </button>
-    </div>
+    <%# Action Button %>
+    <button class="btn btn-primary btn-complete-full" data-action="click->workout#completeSet">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+        <polyline points="20 6 9 17 4 12"/>
+      </svg>
+      Set speichern
+    </button>
   </div>
 </div>
 
 <%# Timer display (floating) %>
 <div class="workout-timer" data-controller="timer" data-timer-target="display">
-  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
     <circle cx="12" cy="12" r="10"/>
     <polyline points="12 6 12 12 16 14"/>
   </svg>
   <span data-timer-target="time">0:00</span>
 </div>
+
+<%= render "shared/bottom_nav" %>

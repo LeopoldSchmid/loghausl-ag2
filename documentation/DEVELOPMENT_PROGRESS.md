@@ -1,6 +1,6 @@
 # Development Progress & Open Questions
 
-**Date**: 2025-12-05  
+**Date**: 2025-12-06  
 **Developer**: Antigravity AI Assistant
 
 ---
@@ -14,7 +14,7 @@
 - **Controllers**: Placeholder controllers for all sections
 - **Views**: All placeholder pages with mock content
 
-### Phase A, Step 3: Core Screen Layouts (Partial)
+### Phase A, Step 3: Core Screen Layouts
 Implemented static mockups with dummy data for:
 
 1. **Home Dashboard** (`/`)
@@ -46,17 +46,20 @@ Implemented static mockups with dummy data for:
    - Recent workouts to repeat
 
 6. **Active Workout Logging** (`/log/active`) ⭐ KEY FEATURE
-   - Phase indicators (dots)
+   - Phase indicators (dots) + swipe navigation
    - Swipeable phase cards (Main → BBB → Accessories)
    - Set cards with states (pending, current, completed, modified)
-   - **Plate Selector** with Olympic plate colors:
-     - 25kg Red, 20kg Blue, 15kg Yellow, 10kg Green
-     - 5kg White, 2.5kg Red, 1.25kg Silver, 0.5kg Chrome
-   - Mode toggle (kg, -, +, reps)
-   - Equipment toggle (Barbell/Dumbbell)
-   - Current value display
-   - Workout timer
-   - "Set speichern" and "+ Set" buttons
+   - **Compact Plate Selector (2025-12-06 redesign)**:
+     - Equipment + Mode toggles in same row
+     - 8 plate buttons in single row (25, 20, 15, 10, 5, 2.5, 1.25, 0.5)
+     - Olympic plate colors: Red 25, Blue 20, Yellow 15, Green 10
+     - Full-width "Set speichern" button
+     - Weight/reps display moved to current set card
+     - ✅ Fixed: Barbell now correctly adds 2× plate weight
+     - ✅ Bar weight options modal (Olympic 20kg, Female Olympic 15kg, etc.)
+   - Workout timer (floating)
+   - Bottom nav visible for navigation
+   - Mobile-optimized for 412×915 viewport
 
 7. **Workout Complete** (`/log/complete`)
    - Celebration animation
@@ -66,11 +69,13 @@ Implemented static mockups with dummy data for:
    - Rating stars
    - Notes textarea
 
-### Stimulus Controllers
+### Phase A, Step 4: Stimulus Controllers
 1. **plate_selector_controller.js**
    - Weight/reps mode toggle
    - Add/subtract operation
    - Barbell (2x) / Dumbbell (1x) logic
+   - Bar weight options modal with multiple bar types
+   - Equipment preference persistence to localStorage
    - Haptic feedback
    - Display updates
 
@@ -79,91 +84,119 @@ Implemented static mockups with dummy data for:
    - Set selection
    - Quick complete (double-tap)
    - Set completion with state transitions
-   - Workout timer
+   - Workout timer (continues when backgrounded)
    - Toast notifications
+   - **✅ NEW: localStorage persistence** for workout state
+
+### Phase B, Step 5: Database Models & Migrations ✅ NEW
+Created comprehensive database schema:
+
+**Tables created:**
+- `users` - Authentication with bcrypt, preferences, unit settings
+- `exercises` - Exercise library (43 system exercises seeded)
+- `program_templates` - Program definitions (5/3/1 BBB seeded)
+- `workout_templates` - Days within programs (4 days seeded)
+- `exercise_set_templates` - Set schemes with percentages (52 seeded)
+- `training_cycles` - User's active training cycles
+- `planned_workouts` - Scheduled workouts within cycles
+- `planned_sets` - Calculated weights for each set
+- `workout_logs` - Actual logged workouts
+- `set_logs` - Individual set logs with PR detection
+- `personal_records` - PR tracking for quick lookup
+
+**Models created with:**
+- Proper associations (belongs_to, has_many, through)
+- Enums for categories, equipment, status, etc.
+- Validations and scopes
+- Helper methods (E1RM calculation, weight rounding)
+- Callbacks (PR detection, stats calculation)
+
+**Seed data:**
+- 43 exercises (4 main lifts, 7 supplemental, 32 accessories)
+- 5/3/1 BBB program template with week-specific set schemes
+- Complete set progressions for all 4 weeks
 
 ---
 
-## 📋 Open Questions for Review
+## 📋 Resolved Questions
 
-### Design Questions
-1. **Bar weight starting point**: Should the plate selector start from 0kg or 20kg (bar)? Currently using 20kg default but synced to planned set weight. 
-A: It should start from 20kg, like a regular olympic barbell. Maybe let's add a [...] next to barbell and dumbbell toggle to switch to other tings. There we could include a Female Olympic Barbell with e.g. 15 kg. A dumbbel should obviously weigh the selected weight, not the barbell weight. 
+### Design Questions (User Answered)
+1. **Bar weight starting point**: Start from 20kg (Olympic barbell). Added bar options modal to switch between Olympic (20kg), Female Olympic (15kg), Training Bar (10kg), etc. ✅ Implemented
 
-2. **AMRAP indicator**: The "5+" notation is used for AMRAP sets. Is this clear enough or should we add more visual distinction?
-A: clear enough
+2. **AMRAP indicator**: "5+" notation is clear enough ✅
 
-3. **Phase swipe vs tap**: Currently supporting both swipe gestures AND dot tap navigation. Is this the right approach?
-A: yes, thats good for now
+3. **Phase swipe vs tap**: Both supported ✅
 
-### Technical Questions
-1. **Workout state persistence**: Should we save workout state to localStorage to survive page refresh/crash? (UX spec mentions auto-save after each set)
-A: yes, that would be a good idea
+### Technical Questions (User Answered)
+1. **Workout state persistence**: Yes, save to localStorage ✅ Implemented
 
-2. **Timer behavior**: Should the timer pause when app is backgrounded or continue running?
-A: continue running
+2. **Timer behavior**: Continue running when backgrounded ✅ Implemented
 
-3. **Offline support**: When implementing PWA/offline (Step 17), should the workout logging work completely offline with sync later?
-A: yes
+3. **Offline support**: Yes, implement with PWA later
 
-### UX Questions
-1. **Equipment memory**: Should the app remember the last equipment type used per exercise?
-A: yes. Of course, it should also be saved in the exercise type. A Barbell Squat will always have a barbell, a DB Bulgarian Split Squat will always have dumbbells.
+### UX Questions (User Answered)
+1. **Equipment memory**: Yes, save per exercise. Default equipment stored in Exercise model ✅
 
-2. **Rep range display**: For accessories with "8-12" rep ranges, how should this be displayed in the set cards?
-A: Display it as a range and when the user is logging, he needs to select the actual rep. We show him the possible ones as quick actions.
+2. **Rep range display**: Show as range, quick action buttons when logging ✅
 
-3. **Rest timer**: Should we add a rest timer between sets? (Not in current UX spec but commonly requested feature)
-A: not needed for now
+3. **Rest timer**: Not needed for now
 
 ---
 
 ## 🔜 Next Steps
 
-### Immediate (Phase A continues)
-- [ ] Create interactive component library (Step 4)
-  - [ ] Button component (loading, disabled states)
-  - [ ] Card component (selectable, expandable)
-  - [ ] Bottom sheet modal
-  - [ ] Form components
-  - [ ] Toast/flash messages
-  - [ ] Empty states
+### Immediate (Phase B continues)
+- [ ] Step 6: Authentication with Rails 8
+  - [ ] Session management
+  - [ ] Login/Signup forms
+  - [ ] Current user helper
+  - [ ] Protected routes
 
-### Short-term (Phase B)
-- [ ] Database models & migrations (Step 5)
-- [ ] Authentication with Rails 8 (Step 6)
-- [ ] Exercise seed data (Step 7)
+### Short-term (Phase C)
+- [ ] Step 8: Training Cycle Generator
+  - [ ] Generate planned workouts from template
+  - [ ] Calculate weights from training maxes
+- [ ] Step 9: Connect views to real data
+  - [ ] Home dashboard with actual cycle
+  - [ ] Real exercise data in logging screen
 
-### Medium-term (Phase C & D)
-- [ ] Program templates (5/3/1, Starting Strength)
-- [ ] Cycle generator
-- [ ] Live workout logging with data persistence
+### Medium-term (Phase D)
+- [ ] Live workout logging with DB persistence
+- [ ] PR detection and celebration
 - [ ] Speech-to-text integration
 
 ---
 
 ## 📁 Files Created/Modified
 
-### New Files
-- `app/views/shared/_bottom_nav.html.erb`
-- `app/views/shared/_header.html.erb`
-- `app/views/pages/home.html.erb` (updated)
-- `app/views/programs/index.html.erb`
-- `app/views/stats/index.html.erb`
-- `app/views/profile/index.html.erb`
-- `app/views/workout_logs/new.html.erb`
-- `app/views/workout_logs/active.html.erb`
-- `app/views/workout_logs/complete.html.erb`
-- `app/controllers/programs_controller.rb`
-- `app/controllers/stats_controller.rb`
-- `app/controllers/profile_controller.rb`
-- `app/controllers/workout_logs_controller.rb`
-- `app/javascript/controllers/plate_selector_controller.js`
-- `app/javascript/controllers/workout_controller.js`
+### New Files (Session 2025-12-06)
+**Database:**
+- `db/migrate/20251206125900_create_users.rb`
+- `db/migrate/20251206130000_create_core_tables.rb`
+- `db/seeds.rb`
 
-### Modified Files
-- `config/routes.rb` - Added all navigation routes
-- `app/assets/stylesheets/application.css` - Extensive styling additions
+**Models:**
+- `app/models/user.rb`
+- `app/models/exercise.rb`
+- `app/models/program_template.rb`
+- `app/models/workout_template.rb`
+- `app/models/exercise_set_template.rb`
+- `app/models/training_cycle.rb`
+- `app/models/planned_workout.rb`
+- `app/models/planned_set.rb`
+- `app/models/workout_log.rb`
+- `app/models/set_log.rb`
+- `app/models/personal_record.rb`
+
+**Controllers (Updated):**
+- `app/javascript/controllers/workout_controller.js` (localStorage)
+- `app/javascript/controllers/plate_selector_controller.js` (bar options)
+
+**Views (Updated):**
+- `app/views/workout_logs/active.html.erb` (compact selector, bottom nav)
+
+**Stylesheets (Updated):**
+- `app/assets/stylesheets/application.css` (bar options modal, compact styles)
 
 ---
 
@@ -179,6 +212,18 @@ A: not needed for now
 | 2.5 kg | Red (small) | #C62828 |
 | 1.25 kg | Silver | #9E9E9E |
 | 0.5 kg | Chrome | #BDBDBD |
+
+---
+
+## 📊 Database Stats (After Seeding)
+
+| Table | Records |
+|-------|---------|
+| Exercises | 43 |
+| Program Templates | 1 (5/3/1 BBB) |
+| Workout Templates | 4 (one per day) |
+| Exercise Set Templates | 52 |
+| Users | 0 (pending auth) |
 
 ---
 
