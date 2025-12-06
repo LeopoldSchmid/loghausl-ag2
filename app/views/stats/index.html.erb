@@ -1,0 +1,117 @@
+<%= render "shared/header", title: "Statistiken" %>
+
+<div class="main-content">
+  <div class="page-content">
+    <!-- Time period selector -->
+    <div class="period-selector">
+      <button class="period-btn">1M</button>
+      <button class="period-btn">3M</button>
+      <button class="period-btn active">6M</button>
+      <button class="period-btn">1Y</button>
+      <button class="period-btn">All</button>
+    </div>
+
+    <!-- E1RM Chart placeholder -->
+    <section class="mt-xl">
+      <h3 class="section-title">E1RM Entwicklung</h3>
+      <div class="chart-container card mt-md">
+        <div class="chart-placeholder">
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <line x1="18" y1="20" x2="18" y2="10"/>
+            <line x1="12" y1="20" x2="12" y2="4"/>
+            <line x1="6" y1="20" x2="6" y2="14"/>
+          </svg>
+          <p class="text-secondary text-sm mt-md">Chart-Daten werden geladen...</p>
+        </div>
+      </div>
+
+      <!-- Lift selector -->
+      <div class="lift-selector mt-md">
+        <button class="lift-btn active">Squat</button>
+        <button class="lift-btn">Bench</button>
+        <button class="lift-btn">Dead</button>
+        <button class="lift-btn">OHP</button>
+      </div>
+    </section>
+
+    <!-- All Exercises E1RM -->
+    <section class="mt-xl">
+      <h3 class="section-title">Alle Übungen (Best E1RM)</h3>
+
+      <div class="exercise-pr-list mt-md">
+        <div class="exercise-pr-item card">
+          <div class="exercise-pr-info">
+            <h4>Kreuzheben</h4>
+            <div class="exercise-pr-bar">
+              <div class="exercise-pr-progress" style="width: 100%"></div>
+            </div>
+          </div>
+          <div class="exercise-pr-value">
+            <span class="exercise-pr-weight">185 kg</span>
+            <span class="exercise-pr-delta text-success">+5 kg</span>
+          </div>
+        </div>
+
+        <div class="exercise-pr-item card mt-sm">
+          <div class="exercise-pr-info">
+            <h4>Kniebeugen</h4>
+            <div class="exercise-pr-bar">
+              <div class="exercise-pr-progress" style="width: 84%"></div>
+            </div>
+          </div>
+          <div class="exercise-pr-value">
+            <span class="exercise-pr-weight">155 kg</span>
+            <span class="exercise-pr-delta text-success">+2.5 kg</span>
+          </div>
+        </div>
+
+        <div class="exercise-pr-item card mt-sm">
+          <div class="exercise-pr-info">
+            <h4>Bankdrücken</h4>
+            <div class="exercise-pr-bar">
+              <div class="exercise-pr-progress" style="width: 59%"></div>
+            </div>
+          </div>
+          <div class="exercise-pr-value">
+            <span class="exercise-pr-weight">110 kg</span>
+            <span class="exercise-pr-delta text-secondary">=</span>
+          </div>
+        </div>
+
+        <div class="exercise-pr-item card mt-sm">
+          <div class="exercise-pr-info">
+            <h4>Schulterdrücken</h4>
+            <div class="exercise-pr-bar">
+              <div class="exercise-pr-progress" style="width: 38%"></div>
+            </div>
+          </div>
+          <div class="exercise-pr-value">
+            <span class="exercise-pr-weight">70 kg</span>
+            <span class="exercise-pr-delta text-success">+2.5 kg</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Volume Stats -->
+    <section class="mt-xl">
+      <h3 class="section-title">Volumen (30 Tage)</h3>
+      <div class="stats-grid mt-md">
+        <div class="stat-card card">
+          <span class="stat-value tabular">12</span>
+          <span class="stat-label text-secondary">Workouts</span>
+        </div>
+        <div class="stat-card card">
+          <span class="stat-value tabular">156</span>
+          <span class="stat-label text-secondary">Sets</span>
+        </div>
+        <div class="stat-card card">
+          <span class="stat-value tabular">42.5t</span>
+          <span class="stat-label text-secondary">Volumen</span>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<%= render "shared/bottom_nav" %>

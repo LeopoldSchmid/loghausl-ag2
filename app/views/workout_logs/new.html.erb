@@ -1,0 +1,70 @@
+<%= render "shared/header", title: "Workout starten", back_path: root_path %>
+
+<div class="main-content">
+  <div class="page-content">
+    <!-- If planned workout exists -->
+    <section class="mt-md">
+      <div class="card workout-start-card">
+        <div class="workout-start-header">
+          <span class="badge badge-accent">Geplant</span>
+        </div>
+        <h2 class="mt-sm">Heute: Squat Day</h2>
+        <p class="text-secondary">Woche 2, Tag 1</p>
+        
+        <div class="workout-preview mt-lg">
+          <div class="workout-preview-item">
+            <span class="workout-preview-icon">🏋️</span>
+            <span>Kniebeugen (Main)</span>
+            <span class="text-secondary">3 Sets</span>
+          </div>
+          <div class="workout-preview-item">
+            <span class="workout-preview-icon">💪</span>
+            <span>Kniebeugen BBB</span>
+            <span class="text-secondary">5×10</span>
+          </div>
+          <div class="workout-preview-item">
+            <span class="workout-preview-icon">🎯</span>
+            <span>Accessories</span>
+            <span class="text-secondary">Pull + Core</span>
+          </div>
+        </div>
+
+        <p class="text-secondary text-sm mt-lg">
+          Est. Duration: 45-60 min
+        </p>
+
+        <%= link_to active_workout_path, class: "btn btn-primary w-full mt-lg" do %>
+          Workout starten
+        <% end %>
+      </div>
+    </section>
+
+    <div class="divider mt-xl">
+      <span>oder</span>
+    </div>
+
+    <!-- Ad-hoc workout option -->
+    <section class="mt-xl">
+      <h3 class="section-title">Freies Workout</h3>
+      
+      <div class="card mt-md">
+        <p class="text-secondary">Trainiere ohne Plan, füge Übungen spontan hinzu.</p>
+        <button class="btn btn-secondary w-full mt-lg">
+          Freies Workout starten
+        </button>
+      </div>
+    </section>
+
+    <!-- Recent workouts to repeat -->
+    <section class="mt-xl">
+      <h3 class="section-title">Letzte Workouts wiederholen</h3>
+      
+      <div class="empty-state mt-md">
+        <p class="text-secondary text-sm">Noch keine Workouts zum Wiederholen</p>
+      </div>
+    </section>
+  </div>
+</div>
+
+<%= render "shared/bottom_nav" %>
+

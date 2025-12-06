@@ -1,0 +1,130 @@
+<%= render "shared/header", title: "Profile" %>
+
+<div class="main-content">
+  <div class="page-content">
+    <!-- Profile Section -->
+    <section class="profile-section">
+      <div class="card profile-card">
+        <div class="profile-avatar">
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+            <circle cx="12" cy="7" r="4"/>
+          </svg>
+        </div>
+        <div class="profile-info">
+          <h2 class="profile-name">Nicht eingeloggt</h2>
+          <p class="text-secondary text-sm">Einloggen für Cloud-Sync</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Training Maxes Section -->
+    <section class="settings-section mt-xl">
+      <h3 class="section-title">Training Maxes</h3>
+      <div class="card mt-md">
+        <div class="settings-item">
+          <span class="settings-label">Kniebeugen</span>
+          <span class="settings-value">— kg</span>
+        </div>
+        <div class="settings-item">
+          <span class="settings-label">Bankdrücken</span>
+          <span class="settings-value">— kg</span>
+        </div>
+        <div class="settings-item">
+          <span class="settings-label">Kreuzheben</span>
+          <span class="settings-value">— kg</span>
+        </div>
+        <div class="settings-item">
+          <span class="settings-label">Schulterdrücken</span>
+          <span class="settings-value">— kg</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Units Section -->
+    <section class="settings-section mt-xl">
+      <h3 class="section-title">Einheiten</h3>
+      <div class="card mt-md">
+        <div class="settings-item">
+          <span class="settings-label">Gewicht</span>
+          <div class="segmented-control">
+            <button class="segment active">kg</button>
+            <button class="segment">lbs</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Appearance Section -->
+    <section class="settings-section mt-xl">
+      <h3 class="section-title">Darstellung</h3>
+      <div class="card mt-md">
+        <div class="settings-item">
+          <span class="settings-label">Dark Mode</span>
+          <button class="toggle active" onclick="toggleTheme()" id="theme-toggle">
+            <span class="toggle-track">
+              <span class="toggle-thumb"></span>
+            </span>
+          </button>
+        </div>
+        <div class="settings-item">
+          <span class="settings-label">Sprache</span>
+          <span class="settings-value">Deutsch</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Data Section -->
+    <section class="settings-section mt-xl">
+      <h3 class="section-title">Daten</h3>
+      <div class="card mt-md">
+        <button class="settings-button">
+          <span>Export als JSON</span>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="7 10 12 15 17 10"/>
+            <line x1="12" y1="15" x2="12" y2="3"/>
+          </svg>
+        </button>
+        <button class="settings-button text-danger">
+          <span>Alle Daten löschen</span>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="3 6 5 6 21 6"/>
+            <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+          </svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- Version -->
+    <p class="text-secondary text-sm text-center mt-xl">loghausl v0.1.0</p>
+  </div>
+</div>
+
+<%= render "shared/bottom_nav" %>
+
+<script>
+  function toggleTheme() {
+    const html = document.documentElement;
+    const currentTheme = html.getAttribute('data-theme');
+    const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+    html.setAttribute('data-theme', newTheme);
+    localStorage.setItem('theme', newTheme);
+    
+    // Toggle button state
+    document.getElementById('theme-toggle').classList.toggle('active');
+  }
+
+  // Load saved theme on page load
+  document.addEventListener('DOMContentLoaded', () => {
+    const savedTheme = localStorage.getItem('theme') || 'dark';
+    document.documentElement.setAttribute('data-theme', savedTheme);
+    
+    const toggle = document.getElementById('theme-toggle');
+    if (savedTheme === 'dark') {
+      toggle.classList.add('active');
+    } else {
+      toggle.classList.remove('active');
+    }
+  });
+</script>

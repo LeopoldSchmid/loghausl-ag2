@@ -1,0 +1,21 @@
+<header class="app-header">
+  <% if local_assigns[:back_path] %>
+    <%= link_to back_path, class: "header-back", data: { turbo_action: "replace" } do %>
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <polyline points="15 18 9 12 15 6"/>
+      </svg>
+    <% end %>
+  <% end %>
+
+  <% if local_assigns[:title] %>
+    <h1 class="header-title"><%= title %></h1>
+  <% end %>
+
+  <% if local_assigns[:right_action] %>
+    <div class="header-actions">
+      <%= right_action %>
+    </div>
+  <% else %>
+    <div class="header-spacer"></div>
+  <% end %>
+</header>

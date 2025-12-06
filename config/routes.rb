@@ -14,4 +14,17 @@ Rails.application.routes.draw do
 
   # Design system preview
   get "design_system", to: "pages#design_system"
+
+  # Main navigation routes (per UX_DESIGN.md)
+  get "programs", to: "programs#index", as: :programs
+  get "stats", to: "stats#index", as: :stats
+  get "profile", to: "profile#index", as: :profile
+
+  # Workout logging routes
+  get "log", to: "workout_logs#new", as: :new_workout_log
+  get "log/active", to: "workout_logs#active", as: :active_workout
+  get "log/complete", to: "workout_logs#complete", as: :complete_workout
+  resources :workout_logs, path: "workouts", only: [:create, :show, :update]
 end
+
+

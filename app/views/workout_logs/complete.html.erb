@@ -1,0 +1,121 @@
+<%# Workout Complete Screen - per UX_DESIGN.md Section 7 %>
+
+<%= render "shared/header", title: "Workout abgeschlossen" %>
+
+<div class="main-content">
+  <div class="page-content">
+    <%# Celebration Header %>
+    <div class="complete-celebration">
+      <span class="celebration-emoji">🎉</span>
+      <h1 class="celebration-title">Workout Complete!</h1>
+    </div>
+
+    <%# Workout Info %>
+    <div class="complete-info mt-lg">
+      <h2 class="complete-workout-name">Squat Day</h2>
+      <p class="text-secondary">47 Minuten · 5. Dezember 2025</p>
+    </div>
+
+    <%# Summary Section %>
+    <section class="mt-xl">
+      <h3 class="section-title">Zusammenfassung</h3>
+
+      <%# Main Lift Summary %>
+      <div class="card exercise-summary mt-md">
+        <div class="exercise-summary-header">
+          <span class="exercise-emoji">🏋️</span>
+          <h4>Kniebeugen</h4>
+        </div>
+        <div class="exercise-summary-sets">
+          <div class="summary-set">
+            <span class="summary-set-detail">91 kg × 5</span>
+          </div>
+          <div class="summary-set">
+            <span class="summary-set-detail">105 kg × 5</span>
+          </div>
+          <div class="summary-set highlighted">
+            <span class="summary-set-detail">119 kg × 8</span>
+            <span class="pr-badge">🏆 NEUER PR!</span>
+          </div>
+        </div>
+        <div class="exercise-summary-e1rm mt-md">
+          <span class="e1rm-label text-secondary">E1RM:</span>
+          <span class="e1rm-value">149 kg</span>
+          <span class="e1rm-delta text-success">+4 kg</span>
+        </div>
+      </div>
+
+      <%# Supplemental Summary %>
+      <div class="card exercise-summary mt-md">
+        <div class="exercise-summary-header">
+          <span class="exercise-emoji">💪</span>
+          <h4>Kniebeugen BBB</h4>
+        </div>
+        <div class="exercise-summary-compact">
+          <span>70 kg × 10</span>
+          <span class="text-secondary">(5 Sets)</span>
+        </div>
+      </div>
+
+      <%# Accessory Summary %>
+      <div class="card exercise-summary mt-md">
+        <div class="exercise-summary-header">
+          <span class="exercise-emoji">🎯</span>
+          <h4>Barbell Row</h4>
+        </div>
+        <div class="exercise-summary-compact">
+          <span>80 kg × 10</span>
+          <span class="text-secondary">(4 Sets)</span>
+        </div>
+      </div>
+    </section>
+
+    <%# Stats Section %>
+    <section class="mt-xl">
+      <h3 class="section-title">Statistiken</h3>
+      <div class="stats-grid mt-md">
+        <div class="stat-card card">
+          <span class="stat-value tabular">4,890 kg</span>
+          <span class="stat-label text-secondary">Gesamtvolumen</span>
+        </div>
+        <div class="stat-card card">
+          <span class="stat-value tabular">12</span>
+          <span class="stat-label text-secondary">Sets</span>
+        </div>
+        <div class="stat-card card">
+          <span class="stat-value tabular">47 min</span>
+          <span class="stat-label text-secondary">Dauer</span>
+        </div>
+      </div>
+    </section>
+
+    <%# Rating Section %>
+    <section class="mt-xl">
+      <h3 class="section-title">Wie war das Workout?</h3>
+      <div class="rating-container mt-md" data-controller="rating">
+        <button class="rating-star" data-rating="1" data-action="click->rating#rate">⭐</button>
+        <button class="rating-star" data-rating="2" data-action="click->rating#rate">⭐</button>
+        <button class="rating-star" data-rating="3" data-action="click->rating#rate">⭐</button>
+        <button class="rating-star" data-rating="4" data-action="click->rating#rate">⭐</button>
+        <button class="rating-star" data-rating="5" data-action="click->rating#rate">⭐</button>
+      </div>
+    </section>
+
+    <%# Notes Section %>
+    <section class="mt-xl">
+      <h3 class="section-title">Notizen</h3>
+      <div class="card mt-md">
+        <textarea class="notes-input" placeholder="Wie hast du dich gefühlt? Was lief gut? Was könnte besser sein?"></textarea>
+      </div>
+    </section>
+
+    <%# Action Buttons %>
+    <div class="complete-actions mt-xl">
+      <%= link_to root_path, class: "btn btn-primary w-full" do %>
+        Fertig
+      <% end %>
+    </div>
+  </div>
+</div>
+
+<%= render "shared/bottom_nav" %>

@@ -1,11 +1,88 @@
-<% content_for :title, "loghausl" %>
+<% content_for :title, "loghausl – Home" %>
 
-<div class="container">
-  <h1>loghausl</h1>
-  <p class="text-secondary">Smart Strength Training App</p>
+<%= render "shared/header", title: "loghausl" %>
 
-  <div class="card mt-lg">
-    <h2>Welcome!</h2>
-    <p>The app is being set up. Visit the <a href="/design_system">Design System</a> to see our custom CSS.</p>
+<div class="main-content">
+  <div class="page-content">
+    <!-- Current Cycle Card -->
+    <section>
+      <h3 class="section-title">Aktueller Zyklus</h3>
+      <div class="card cycle-card mt-md">
+        <div class="cycle-card-header">
+          <span class="badge badge-accent">Aktiv</span>
+        </div>
+        <h2 class="mt-sm">5/3/1 BBB</h2>
+        <p class="text-secondary">Woche 2 von 4</p>
+        <div class="cycle-progress mt-md">
+          <div class="cycle-progress-bar" style="width: 50%"></div>
+        </div>
+        <div class="cycle-next mt-lg">
+          <span class="text-secondary text-sm">Nächstes Workout</span>
+          <h4>Squat Day</h4>
+        </div>
+        <%= link_to new_workout_log_path, class: "btn btn-primary w-full mt-lg" do %>
+          Workout starten →
+        <% end %>
+      </div>
+    </section>
+
+    <!-- Recent Workouts -->
+    <section class="mt-xl">
+      <div class="flex justify-between items-center">
+        <h3 class="section-title">Letzte Workouts</h3>
+        <%= link_to stats_path, class: "text-link text-sm" do %>
+          Alle anzeigen
+        <% end %>
+      </div>
+      
+      <div class="workout-list mt-md">
+        <div class="workout-list-item card">
+          <div class="workout-list-content">
+            <span class="workout-list-date text-sm text-secondary">Mo, 28.10.</span>
+            <h4 class="workout-list-title">Bench Day</h4>
+            <span class="workout-list-stats text-sm text-secondary">45 min · 12 Sets · 3.2t</span>
+          </div>
+          <svg class="workout-list-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="9 18 15 12 9 6"/>
+          </svg>
+        </div>
+
+        <div class="workout-list-item card mt-sm">
+          <div class="workout-list-content">
+            <span class="workout-list-date text-sm text-secondary">Fr, 25.10.</span>
+            <h4 class="workout-list-title">Deadlift Day</h4>
+            <span class="workout-list-stats text-sm text-secondary">52 min · 15 Sets · 4.1t</span>
+          </div>
+          <svg class="workout-list-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="9 18 15 12 9 6"/>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- Personal Records -->
+    <section class="mt-xl">
+      <h3 class="section-title">Persönliche Rekorde (30 Tage)</h3>
+      <div class="pr-list mt-md">
+        <div class="pr-item card">
+          <span class="pr-icon">🏆</span>
+          <div class="pr-content">
+            <h4>Kreuzheben</h4>
+            <span class="pr-value">180 kg</span>
+            <span class="pr-label text-secondary text-sm">E1RM</span>
+          </div>
+        </div>
+        <div class="pr-item card mt-sm">
+          <span class="pr-icon">🏆</span>
+          <div class="pr-content">
+            <h4>Kniebeugen</h4>
+            <span class="pr-value">155 kg</span>
+            <span class="pr-label text-secondary text-sm">E1RM</span>
+          </div>
+        </div>
+      </div>
+    </section>
   </div>
 </div>
+
+<%= render "shared/bottom_nav" %>

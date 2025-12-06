@@ -1,0 +1,61 @@
+<%= render "shared/header", title: "Programs" %>
+
+<div class="main-content">
+  <div class="page-content">
+    <!-- Tabs: System | Custom | Archived -->
+    <div class="tabs">
+      <button class="tab active">System</button>
+      <button class="tab">Custom</button>
+      <button class="tab">Archived</button>
+    </div>
+
+    <div class="empty-state mt-xl">
+      <svg class="empty-state-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+        <polyline points="14 2 14 8 20 8"/>
+        <line x1="16" y1="13" x2="8" y2="13"/>
+        <line x1="16" y1="17" x2="8" y2="17"/>
+      </svg>
+      <h2 class="empty-state-title">Keine Programme</h2>
+      <p class="empty-state-description">Wähle ein Trainingsprogramm um loszulegen.</p>
+    </div>
+
+    <!-- Placeholder program cards -->
+    <section class="mt-xl">
+      <div class="program-card card">
+        <div class="program-card-header">
+          <h3>5/3/1 BBB</h3>
+          <span class="badge">4 Wochen</span>
+        </div>
+        <p class="text-secondary text-sm">4 Tage/Woche • Fokus auf Hauptübungen</p>
+        <div class="program-card-actions mt-md">
+          <button class="btn btn-primary btn-sm">Zyklus starten</button>
+        </div>
+      </div>
+
+      <div class="program-card card mt-md">
+        <div class="program-card-header">
+          <h3>5/3/1 FSL</h3>
+          <span class="badge">4 Wochen</span>
+        </div>
+        <p class="text-secondary text-sm">4 Tage/Woche • First Set Last</p>
+        <div class="program-card-actions mt-md">
+          <button class="btn btn-secondary btn-sm">Details</button>
+        </div>
+      </div>
+
+      <div class="program-card card mt-md">
+        <div class="program-card-header">
+          <h3>Starting Strength</h3>
+          <span class="badge">Laufend</span>
+        </div>
+        <p class="text-secondary text-sm">3 Tage/Woche • Linear Progression</p>
+        <div class="program-card-actions mt-md">
+          <button class="btn btn-secondary btn-sm">Details</button>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<%= render "shared/bottom_nav" %>
